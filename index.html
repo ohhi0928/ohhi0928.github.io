@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hwan In Oh</title>
+<link rel="icon" href="images/favicon.png">
+<meta name="description" content="Hwan In Oh, Ph.D. student at the Data Intelligent PHM Lab, Ajou University. Zero-shot fault diagnosis, vibration foundation models and agentic AI for PHM.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+:root{--bg:#fbfbfa;--card:#ffffff;--ink:#111316;--ink2:#3d434b;--mut:#6b727c;--faint:#8d949d;--line:#e8e9eb;--hover:#f3f4f5;--accent:#05223e;
+--sans:"Pretendard Variable",Pretendard,-apple-system,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:40px}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.7 var(--sans);letter-spacing:-.006em;-webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--accent);color:#fff}
+
+.shell{display:grid;grid-template-columns:340px minmax(0,1fr);max-width:1240px;margin:0 auto;padding:0 40px}
+
+aside{position:sticky;top:0;height:100vh;padding:72px 48px 40px 0;display:flex;flex-direction:column}
+.id .name{font-size:26px;font-weight:700;letter-spacing:-.03em;line-height:1.2}
+.id .kname{color:var(--mut);font-weight:500;margin-left:8px;font-size:16px;letter-spacing:0}
+.id .role{margin-top:10px;color:var(--ink2);font-size:15px;line-height:1.6}
+.id .role b{font-weight:600;color:var(--ink)}
+.status{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-size:13.5px;color:var(--ink2);padding:5px 11px 5px 9px;border:1px solid var(--line);border-radius:99px;background:var(--card)}
+.status i{width:7px;height:7px;border-radius:50%;background:#22a565;box-shadow:0 0 0 3px #22a56522}
+.toc{margin-top:48px;list-style:none;border-left:1px solid var(--line)}
+.toc a{display:flex;justify-content:space-between;padding:6px 0 6px 18px;margin-left:-1px;border-left:1px solid transparent;color:var(--ink2);font-size:15px;transition:color .2s,border-color .2s}
+.toc a span{font-size:14px;color:var(--ink2)}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--ink);font-weight:600;border-left-color:var(--ink)}
+.contact{margin-top:auto;display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--ink2)}
+.contact a{display:inline-flex;align-items:center;gap:8px;width:max-content;border-bottom:1px solid transparent;transition:border-color .2s}
+.contact a:hover{border-bottom-color:var(--ink)}
+.contact svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.6}
+.contact .addr{color:var(--ink2);font-size:13.5px;line-height:1.6;margin-top:8px}
+
+main{padding:72px 0 120px;min-width:0}
+section{padding:0 0 88px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;padding-bottom:14px;margin-bottom:8px;border-bottom:1px solid var(--ink)}
+.sh h2{font-size:15px;font-weight:600;letter-spacing:.02em;text-transform:uppercase}
+.sh .ct{font-size:15px;color:var(--ink2);font-weight:500}
+
+.intro{font-size:24px;line-height:1.55;letter-spacing:-.025em;font-weight:500;color:var(--ink);padding-bottom:64px;max-width:760px}
+.intro span{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:88px}
+.stats div{padding:20px 0 18px 20px;border-left:1px solid var(--line)}
+.stats div:first-child{border-left:0;padding-left:0}
+.stats b{display:block;font-size:30px;font-weight:600;letter-spacing:-.04em;line-height:1.1}
+.stats span{font-size:14px;color:var(--ink2)}
+
+.ri{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:20px}
+.ri article{background:var(--card);padding:26px 26px 28px}
+.ri .n{font-size:16px;color:var(--ink2);font-weight:600}
+.ri h3{font-size:16.5px;font-weight:600;letter-spacing:-.02em;margin:14px 0 10px;line-height:1.35}
+.ri p{font-size:15px;color:var(--ink);line-height:1.75;text-align:justify;text-justify:inter-character}
+.ri p+p{margin-top:6px}
+
+.row{display:grid;grid-template-columns:148px minmax(0,1fr);gap:24px;padding:16px 10px;margin:0 -10px;transition:background .15s}
+.row:hover{background:var(--hover);border-radius:8px}
+.row .d{font-size:14px;color:var(--ink2);padding-top:1px;white-space:nowrap}
+.row .t{font-size:15px;color:var(--ink);font-weight:500;line-height:1.55}
+.row .s{font-size:14.5px;color:var(--ink2);margin-top:2px}
+.list .row+.row{border-top:1px solid var(--line)}
+.list .row:hover+.row{border-top-color:transparent}
+
+.tabs{display:flex;gap:4px;margin:18px 0 10px;flex-wrap:wrap}
+.tabs button{font:inherit;font-size:14px;color:var(--ink2);background:transparent;border:1px solid var(--line);border-radius:99px;padding:5px 13px;cursor:pointer;transition:all .15s}
+.tabs button span{color:var(--mut);margin-left:5px}
+.tabs button:hover{border-color:var(--faint)}
+.tabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.tabs button.on span{color:#9aa0a8}
+.pub{display:grid;grid-template-columns:148px minmax(0,1fr) auto;gap:24px;padding:18px 10px;margin:0 -10px;border-top:1px solid var(--line);align-items:start;transition:background .15s}
+.pub:first-child{border-top:0}
+.pub:hover{background:var(--hover);border-radius:8px}
+.pub:hover+.pub{border-top-color:transparent}
+.pub .d{font-size:14px;color:var(--ink2)}
+.pub .d em{display:block;font-style:normal;font-size:13px;color:var(--mut);margin-top:2px}
+.pub .ti{font-size:15px;font-weight:500;line-height:1.5;color:var(--ink)}
+.pub .au{font-size:14.5px;color:var(--ink2);margin-top:4px;line-height:1.55}
+.pub .au b{color:var(--ink);font-weight:600}
+.pub .ve{font-size:14.5px;color:var(--ink2);margin-top:2px;font-style:italic}
+.abt{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:13.5px;font-weight:600;color:var(--ink2);border-bottom:1px solid var(--line);padding-bottom:2px}
+.abt:hover{color:var(--ink);border-bottom-color:var(--ink)}
+.abt i{width:9px;height:9px;position:relative}
+.abt i::before,.abt i::after{content:"";position:absolute;left:0;right:0;top:4px;height:1.5px;background:currentColor;transition:transform .3s}
+.abt i::after{transform:rotate(90deg)}
+.pp.open .abt i::after{transform:rotate(0)}
+.abx{grid-column:2/4;display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.7,.1,1)}
+.pp.open .abx{grid-template-rows:1fr}
+.abx>div{overflow:hidden}
+.abx figure{margin:6px 0 18px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;box-shadow:0 18px 40px -28px rgba(17,19,22,.35)}
+.abx img{display:block;max-width:100%;max-height:560px;margin:0 auto}
+.abx p{font-size:14.5px;line-height:1.8;color:var(--ink);text-align:justify;padding-bottom:10px}
+.mx{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.mx span{font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:5px;background:#eceef0;color:var(--ink2);letter-spacing:0}
+.mx span.top{background:var(--accent);color:#fff}
+.pub .go{:13px;color:var(--ink2);border:1px solid var(--line);border-radius:6px;padding:3px 9px;white-space:nowrap;background:var(--card);transition:all .15s}
+.pub .go:hover{color:var(--ink);border-color:var(--ink)}
+.more{margin-top:10px;font:inherit;font-size:14px;color:var(--ink2);background:none;border:0;cursor:pointer;padding:8px 0;border-bottom:1px solid var(--line)}
+.more:hover{color:var(--ink);border-bottom-color:var(--ink)}
+
+.tag{display:inline-block;font-size:12.5px;font-weight:500;padding:1px 8px;border-radius:5px;margin-right:8px;vertical-align:1px}
+.tag.on{background:#e6f4ec;color:#167a46}
+.tag.off{background:#eceef0;color:var(--ink2)}
+
+footer{padding-top:28px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mut);display:flex;justify-content:space-between}
+
+.rv{opacity:0;transform:translateY(10px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+
+.awg{font-size:14px;font-weight:600;color:var(--ink2);margin:26px 0 4px;display:flex;justify-content:space-between}
+.awg span{font-weight:400;color:var(--mut)}
+.aw{border-top:1px solid var(--line)}
+.aw:first-of-type{border-top:0}
+.aw>button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:148px minmax(0,1fr) 20px;gap:24px;width:calc(100% + 20px);padding:16px 10px;margin:0 -10px;cursor:pointer;border-radius:8px;transition:background .15s}
+.aw>button:hover{background:var(--hover)}
+.aw>button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.aw .d{font-size:14px;color:var(--ink2)}
+.aw .t{font-size:15px;font-weight:500;line-height:1.55}
+.aw .pl{width:20px;height:20px;position:relative;align-self:center;color:var(--mut)}
+.aw .pl::before,.aw .pl::after{content:"";position:absolute;left:4px;right:4px;top:9.5px;height:1.5px;background:currentColor;transition:transform .3s}
+.aw .pl::after{transform:rotate(90deg)}
+.aw.open .pl::after{transform:rotate(0)}
+.aw .ph{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.7,.1,1)}
+.aw.open .ph{grid-template-rows:1fr}
+.aw .ph>div{overflow:hidden}
+.aw .ph img{display:block;max-width:min(100%,520px);max-height:620px;margin:4px 0 22px 172px;border:1px solid var(--line);border-radius:8px;background:#fff;box-shadow:0 18px 40px -24px rgba(17,19,22,.35)}
+
+@media (max-width:980px){
+  .aw>button{grid-template-columns:1fr 20px;gap:4px}
+  .aw .d{grid-column:1}
+  .aw .pl{grid-row:1/3;grid-column:2}
+  .aw .ph img{margin-left:0}
+  .shell{grid-template-columns:1fr;padding:0 20px}
+  aside{position:static;height:auto;padding:48px 0 8px}
+  .toc{display:none}
+  .contact{margin-top:28px}
+  main{padding-top:40px}
+  .intro{font-size:20px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stats div:nth-child(3){border-left:0;padding-left:0}
+  .stats div:nth-child(n+3){border-top:1px solid var(--line)}
+  .ri{grid-template-columns:1fr}
+  .row,.pub{grid-template-columns:1fr;gap:4px}
+  .pub .go{justify-self:start;margin-top:6px}
+  .abx{grid-column:1}
+}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<aside>
+  <div class="id">
+    <div class="name"><span>Hwan In Oh</span><span class="kname">오환인</span></div>
+    <p class="role"><b>Ph.D. Student</b><br>Data Intelligent PHM Lab.<br>Department of Industrial Engineering<br>Ajou University</p>
+    <span class="status"><i></i><span>Rotating machinery · PHM · Agentic AI</span></span>
+  </div>
+  <nav>
+    <ul class="toc" id="toc">
+      <li><a href="#research"><span>Research Interests</span></a></li>
+      <li><a href="#experience"><span>Work Experience</span></a></li>
+      <li><a href="#publications"><span>Publications</span> <span id="c-pub"></span></a></li>
+      <li><a href="#patents"><span>Patents</span> <span>1</span></a></li>
+      <li><a href="#conferences"><span>Conferences</span> <span id="c-conf"></span></a></li>
+      <li><a href="#projects"><span>Projects</span> <span id="c-proj"></span></a></li>
+      <li><a href="#activities"><span>Activities</span></a></li>
+      <li><a href="#awards"><span>Honors and Awards</span> <span id="c-aw"></span></a></li>
+    </ul>
+  </nav>
+  <div class="contact">
+    <a href="mailto:ohhi0928@ajou.ac.kr"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>ohhi0928@ajou.ac.kr</a>
+    <p class="addr">(16499) 경기도 수원시 영통구 월드컵로 206<br>팔달관 330호</p>
+  </div>
+</aside>
+
+<main>
+  <p class="intro rv">회전기계의 고장을 진단하고 수명을 예측하는 PHM을 연구합니다.<br>제로샷 고장 진단, 진동 파운데이션 모델, PHM 기반 Agentic AI를 다룹니다.</p>
+
+  <div class="stats rv" id="stats"></div>
+
+  <section id="research">
+    <div class="sh"><h2>Research Interests</h2><span class="ct">04</span></div>
+    <div class="ri rv">
+      <article><span class="n">01</span><h3>AI-Based PHM for Rotating Machinery</h3>
+        <p>회전기계의 진동 신호로 고장을 진단하고 잔여수명(RUL)을 예측하는 연구를 함.</p>
+        <p>신호처리 기반의 물리적 해석과 데이터 기반 모델을 결합해, 운전 조건이 바뀌는 실제 산업 현장에서도 신뢰할 수 있는 PHM 기술을 목표로 함.</p></article>
+      <article><span class="n">02</span><h3>Foundation Model for Vibration Signals</h3>
+        <p>기존 진단 모델은 설비 사양이나 운전 조건이 바뀌면 재학습이 필요할 수 있음.</p>
+        <p>다양한 설비의 진동 데이터로 사전학습해, 새로운 설비와 운전 조건에 적은 데이터로 적용할 수 있는 진동 신호의 범용 표현을 연구함.</p></article>
+      <article><span class="n">03</span><h3>Zero-Shot Learning-Based Fault Diagnosis</h3>
+        <p>현장에서는 복합 고장처럼 학습 데이터에 없는 고장이 생기지만, 모든 고장 조합의 데이터를 미리 모으기는 어려움.</p>
+        <p>도메인 지식을 활용해 학습 데이터에 없는 고장 유형까지 진단하는 제로샷 학습과 일반화 제로샷 학습(GZSL) 문제를 연구함.</p></article>
+      <article><span class="n">04</span><h3>Agentic AI for Industrial PHM</h3>
+        <p>머신러닝·딥러닝 진단 모델은 미지 고장 유형 진단, 새로운 설비와 운전 조건에서의 진단, 판단 근거에 대한 설명 요구 같은 현장 문제를 동시에 다루기 어려움.</p>
+        <p>대규모 언어모델(LLM) 기반 에이전트가 도메인 지식과 분석 도구를 활용해 상황에 맞게 판단하고, 그 근거를 함께 제시하는 PHM 방법을 연구함.</p></article>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="sh"><h2>Work Experience</h2><span class="ct">03</span></div>
+    <div class="list rv">
+      <div class="row"><span class="d">2024.02 – Present</span><div><div class="t">Graduate Researcher</div><div class="s">Data Intelligent PHM Lab., Ajou University</div></div></div>
+      <div class="row"><span class="d">2021.11 – 2022.06</span><div><div class="t">Researcher</div><div class="s">Korea Electronics Technology Institute (KETI, 한국전자기술연구원)</div></div></div>
+      <div class="row"><span class="d">2020.10 – 2024.02</span><div><div class="t">Undergraduate Researcher</div><div class="s">Data Intelligent PHM Lab., Ajou University</div></div></div>
+    </div>
+  </section>
+
+  <section id="publications">
+    <div class="sh"><h2>Publications</h2><span class="ct" id="pubct"></span></div>
+    <div class="tabs" id="pubtabs"></div>
+    <div id="publist" class="rv"></div>
+  </section>
+
+  <section id="patents">
+    <div class="sh"><h2>Patents</h2><span class="ct">01</span></div>
+    <div class="list rv">
+      <div class="row"><span class="d">2025.12</span><div><div class="t">인공지능 모델을 이용한 이음 판단 방법, 장치 및 컴퓨터 프로그램</div><div class="s"><b style="color:var(--ink);font-weight:600">오환인</b>, 정준하 · 출원 10-2025-0200641</div></div></div>
+    </div>
+  </section>
+
+  <section id="conferences">
+    <div class="sh"><h2>Conferences</h2><span class="ct" id="confct"></span></div>
+    <div class="tabs" id="conftabs"></div>
+    <div id="conflist" class="rv"></div>
+    <button class="more" id="confmore"></button>
+  </section>
+
+  <section id="projects">
+    <div class="sh"><h2>Projects</h2><span class="ct" id="projct"></span></div>
+    <div class="list rv" id="projlist"></div>
+  </section>
+
+  <section id="activities">
+    <div class="sh"><h2>Activities</h2><span class="ct">03</span></div>
+    <div class="list rv">
+      <div class="row"><span class="d">2026</span><div class="t">현대자동차그룹 K-뉴딜 아카데미 HINT 강사</div></div>
+      <div class="row"><span class="d">2026</span><div class="t">KSPHM-KIMM 기계 데이터 챌린지 2026 운영위원</div></div>
+      <div class="row"><span class="d">2025</span><div class="t">KSPHM-KIMM 기계 데이터 챌린지 2025 운영위원</div></div>
+    </div>
+  </section>
+
+  <section id="awards">
+    <div class="sh"><h2>Honors and Awards</h2><span class="ct" id="awct"></span></div>
+    <div class="rv" id="awlist"></div>
+  </section>
+
+  <footer><span>© 2026 Hwan In Oh</span><span>Last updated Dec 2026</span></footer>
+</main>
+</div>
+
+<script>
+const ME=/^(Hwan In Oh|오환인)$/;
+const pubs=[
+ {k:'Journal',sub:'International',d:'2027.01',au:'Hwan In Oh, In Tae Kim, Pyung Sik Ma, Hyuk Lee and Joon Ha Jung',ti:'Single-source domain generalization for ultrasonic state-of-charge estimation of lithium-ion batteries via supervised contrastive learning',ve:'Applied Energy',m:['SCIE','12.2','Top 7.7%'],doi:'10.1016/j.apenergy.2026.128909',fig:'images/14_paper_p1.jpg',ab:"Ultrasonic testing offers a promising non-destructive approach for state-of-charge (SoC) estimation of lithium-ion batteries (LiBs). However, its practical deployment is hindered by domain shifts arising from variations in measurement conditions, particularly ambient temperature and sensor coupling conditions. Variations in these measurement conditions significantly alter macroscopic acoustic wave propagation—such as signal attenuation and baseline time-of-flight—producing distinct signal distributions at identical SoC levels. Existing methods mitigate this issue through multi-domain training or target-domain access, both of which are costly or infeasible in field deployment scenarios. In this work, we formulate single-source domain generalization as a practical problem setting for ultrasonic SoC estimation and propose SoC-Aware Contrastive Representation Learning (SCARL), a two-stage framework that learns domain-invariant representations from a single measurement condition. In the first stage, a frequency-domain preprocessing based on fast Fourier transform log-magnitude extraction suppresses condition-dependent phase variations, and a supervised contrastive learning objective with stochastic noise augmentation trains an encoder to cluster samples by SoC level while remaining invariant to measurement-condition-specific signal variations. In the second stage, the frozen encoder is coupled with a regressor to map the learned representations to continuous SoC values. Experimental results demonstrate that SCARL, trained exclusively on a single-source domain, achieves competitive SoC estimation accuracy on unseen domains, outperforming conventional approaches that assume access to multi-domain data. To the best of our knowledge, this is the first study to address single-source domain generalization in ultrasonic SoC estimation, enabling reliable cross-domain prediction without target-domain data collection or model recalibration."},
+ {k:'Journal',sub:'International',d:'2026.07',au:'Hwan In Oh and Joon Ha Jung',ti:'A Generalized Zero-Shot Learning Framework for Bearing Compound Fault Diagnosis Using a Class-Aware VAE-Based Semantic Vector Extractor',ve:'Mechanical Systems and Signal Processing',m:['SCIE','10.2','Top 3.3%'],doi:'10.1016/j.ymssp.2026.114370',fig:'images/14_paper_p2.jpg',ab:"This paper presents a Generalized Zero-Shot Learning framework for compound fault diagnosis in rolling element bearings, which incorporates characteristic fault frequencies to construct class-aware semantic representations and latent space. The proposed method addresses the limitation of conventional supervised models that fail to generalize to fault combinations not seen during training. By integrating fault frequency characteristics and semantic vectors learned via a class-aware variational autoencoder, the framework constructs a structured latent space for single fault classes and linearly interpolates their semantic vectors to model compound faults. A contrastive learning-based embedding module aligns feature and semantic spaces, and a similarity-based thresholding mechanism is introduced to improve classification of previously unseen conditions. The model is trained solely on normal and single fault data, requiring no labeled samples of compound faults. Comprehensive experiments conducted under diverse load conditions and various compound fault combinations demonstrate that the proposed approach significantly outperforms existing supervised and zero-shot learning baselines. It achieves accurate diagnosis of both seen and unseen fault types while reducing classification bias, thereby validating its effectiveness and applicability in practical industrial scenarios."},
+ {k:'Journal',sub:'International',d:'2026.02',au:'Hwan In Oh, Kyung Ho Sun, Joon Ha Jung',ti:'Elbow point-based adaptive signal segmentation (EPASS) for aerial ropeway transportation systems',ve:'Engineering Research Express',m:['ESCI','1.8',''],doi:'10.1088/2631-8695/ae44e6',fig:'images/paper_erx.webp',ab:"Aerial ropeway transportation (ART) systems operate at high altitudes to transport passengers and goods, where even minor malfunctions can lead to severe casualties. However, vibration signals acquired from ART systems are heavily contaminated by irregular, non-periodic shock waves caused by variations in gondola load, wind speed, ambient temperature, and transient operational control, which fundamentally degrade the reliability of conventional anomaly detection algorithms. To address this challenge, this paper focuses on separating non-shock wave intervals from vibration signals dominated by irregular and non-periodic shock waves. An Elbow Point-based Adaptive Signal Segmentation (EPASS) method is proposed to autonomously isolate non-shock wave intervals. EPASS consists of three key steps: (1) preprocessing envelope signals using a sliding window to characterize energy distributions, (2) applying an elbow point-based adaptive threshold to separate shock wave and non-shock wave signals without relying on fixed criteria, and (3) validating the proposed method using real vibration data collected from an in-service ART system. Experimental results demonstrate that EPASS extracts non-shock wave intervals more accurately than conventional signal segmentation techniques across varying window sizes. Furthermore, anomaly detection models trained on EPASS-segmented signals achieve significantly higher detection accuracy than those trained on raw vibration signals. These results confirm that EPASS effectively enables reliable anomaly detection in ART systems by mitigating the influence of irregular shock waves."},
+ {k:'Journal',sub:'Domestic',d:'2025.03',au:'Hwan In Oh, Joon Ha Jung, Kyung Ho Sun',ti:'Automatic Feature Selection Algorithm Based on Two-Dimensional Scatter Plots for Imbalanced Datasets',ve:'Transactions of the KSME, A',m:['KCI','',''],doi:'10.3795/KSME-A.2025.49.3.201',fig:'images/paper_ksme.webp',ab:"In various industrial sectors, data-driven machine system condition diagnosis is crucial for maintaining machine performance and safety, making it essential to analyze data patterns and accurately understand the state of machines. Scatter plots, which are commonly utilized as visualization techniques, are employed for data pattern analysis. However, in complex systems with numerous features, creating and analyzing scatter plots for all feature pairs becomes impractical. Therefore, this study proposes a method for automating scatter plot creation and feature selection based on Euclidean distance. This approach efficiently identifies critical features in the data analysis process, ensuring consistency and accuracy in variable selection and is expected to contribute to machine system condition diagnosis and performance optimization."}
+];
+const M={Jan:'01',Feb:'02',Mar:'03',Apr:'04',May:'05',Jun:'06',Jul:'07',Aug:'08',Sep:'09',Oct:'10',Nov:'11',Dec:'12'};
+const confRaw={International:`오환인, 정준하|Domain Knowledge-Informed Generalized Zero-Shot Learning for Compound Fault Diagnosis of Rolling Element Bearings|2026 Informs Annual meeting|Nov, 2026
+오환인, 정준하|Learning compound fault semantics from single faults: a generalized zero-shot framework for rolling element bearings|Smart&Soft 2026|Nov, 2026
+이소정, 정준하, 오환인, 김동환, 박명수|A Prediction of Thermal Stress Profiles in the Steam Turbine Startup Phase Using Fourier Neural Operator|Asia Pacific Conference of the Prognostics and Health Management Society 2025|Dec, 2025
+오환인, 정준하|ZERO-SHOT BASED COMPOUND FAULT DIAGNOSIS FOR ROLLING ELEMENT BEARINGS|31st International Congress on Sound and Vibration|Jul, 2025
+오환인, 정준하|Generalized Zero-Shot Learning based Diagnosis of Compound Faults in Rotating Machinery|7th International Conference on Materials and Reliability|Dec, 2024
+박용훈, 오환인, 정준하, 김인태, 문세희, 박규진, 박정규, 이소정|Intelligent Helicopter Turbine Engine Fault Diagnosis Using Multi-Head Attention|Annual Conference of the PHM Society 2024, pp.57|Nov, 2024`,
+Domestic:`이채은, 오환인, 정준하|신호 품질 변화에 강건한 베어링 이상탐지 방법론|대한기계학회 2026년도 정기학술대회|Nov, 2026
+최민우, 오환인, 김갑순, 정준하|운전조건을 고려한 근거 융합형 AI 에이전트 기반 추진축계 이상진단|대한기계학회 2026년도 정기학술대회|Nov, 2026
+오환인, 박용훈, 정준하|PHM을 위한 Agentic AI 연구|대한기계학회 2026년도 정기학술대회|Nov, 2026
+오환인, 이두진, 이성일, 정준하|실차 실장 조건을 고려한 차량용 MOSFET 파워사이클링 가속수명시험|대한기계학회 2026년도 정기학술대회|Nov, 2026
+오환인, 정준하|물리 지식 기반 가설 반증과 능동적 증거 탐색을 활용한 Agentic AI 순차 고장진단|대한기계학회 2026년도 정기학술대회|Nov, 2026
+오환인, 정준하|학습되지 않은 이종 복합 고장 진단을 위한 일반화된 제로 샷 학습 기반 알고리즘 개발|한국PHM학회 2026년도 정기학술대회|Jun, 2026
+이지혜, 오환인, 정준하|운전 조건 변화에 강건한 잔여수명 예측을 위한 도메인 일반화|대한기계학회 신뢰성부문 2026년 춘계학술대회|Apr, 2026
+오환인, 하종문, 정준하|정상 데이터만 존재하는 환경을 고려한 제로 샷 베어링 상태 진단|대한기계학회 신뢰성부문 2026년 춘계학술대회|Apr, 2026
+오환인, 정준하, 하종문|결함 합성 신호를 활용한 제로 샷 학습 기반 상태 진단 알고리즘|대한기계학회 2025년도 정기학술대회|Dec, 2025
+오환인, 정준하|학습되지 않은 베어링 복합 고장 진단을 위한 제로 샷 학습 기반 알고리즘|한국PHM학회 2025년도 정기학술대회|Jun, 2025
+오환인, 정준하, 박용훈|Zero-shot Learning 및 Fourier Neural Operator를 활용한 PHM 연구|한국PHM학회 2025년도 정기학술대회|Jun, 2025
+김인태, 정준하, 오환인, 마평식, 이혁|자기지도 학습 기반 리튬이온배터리의 강건한 충전상태 예측|한국PHM학회 2025년도 정기학술대회|Jun, 2025
+박규진, 정준하, 오환인, 하종문|도메인 지식 기반 합성 고장 신호를 이용한 제로샷 베어링 고장 진단|한국PHM학회 2025년도 정기학술대회|Jun, 2025
+박용훈, 정준하, 오환인|도메인 변화에 강건한 정준상관 기반 제로샷 상태 진단 알고리즘|한국PHM학회 2025년도 정기학술대회|Jun, 2025
+이소정, 정준하, 오환인, 김동환, 박명수|Fourier Neural Operator 기반 증기터빈 계통병입 구간의 열응력 프로파일 예측|한국PHM학회 2025년도 정기학술대회|Jun, 2025
+김명건, 정준하, 오환인, 마평식, 이혁|초음파 신호 기반 배터리 충전 상태 제로샷 추정|한국PHM학회 2025년도 정기학술대회|Jun, 2025
+오환인, 정준하, 박용훈|제로샷 학습 기반 산업설비 PHM 연구|2025 대한산업공학회 춘계학술대회|Jun, 2025
+오환인, 정준하, 박용훈|제로샷 기반 베어링 상태진단 기술|한국신뢰성학회 2025 춘계학술대회|Jun, 2025
+오환인, 정준하|일반화된 제로샷 학습 기반 베어링 복합 고장 상태 진단 알고리즘|대한기계학회 CAE 및 응용역학부문 2025년 춘계학술대회|Apr, 2025
+박용훈, 정준하, 오환인|정준 상관 기반 제로샷 도메인 적응 상태 진단 알고리즘|대한기계학회 CAE 및 응용역학부문 2025년 춘계학술대회|Apr, 2025
+오환인, 정준하|제로샷 학습을 활용한 복합고장 진단 방법|대한기계학회 2024년 학술대회|Nov, 2024
+오환인, 정준하|제로샷 학습기반 회전체 복합 고장상태 예측 연구|한국PHM학회 2024년도 정기학술대회|Jun, 2024
+이소정, 정준하, 오환인, 박준규, 선경호, 이시형|삭도 설비의 비충격파 감지 알고리즘|한국PHM학회 2024년도 정기학술대회|Jun, 2024
+오환인, 정준하, 이소정, 선경호, 이시형|삭도시설 시스템의 비충격파 구간 추출 알고리즘|대한기계학회 CAE 및 응용역학부문 2024년 춘계학술대회|May, 2024
+박용훈, 정준하, 김인태, 오환인, 이소정|물리기반 가중치 손실을 활용한 베어링 이상감지 경량화 모델|대한기계학회 CAE 및 응용역학부문 2024년 춘계학술대회|May, 2024
+오환인, 정준하, 이소정|삭도시설 구동설비의 상태진단을 위한 비충격파 신호 추출 방법|대한기계학회 신뢰성부문 2024년 춘계학술대회|Mar, 2024
+오환인, 정준하, 김인태, 박용훈, 이소정|Mahalanobis Distance 기반 중요 산점도 자동 추출 및 특성 인자 선택 알고리즘 개발|대한기계학회 2023년 추계학술대회|Nov, 2023
+정준하, 김인태, 박용훈, 오환인|Mahalanobis Distance 기반 중요 산점도 자동 추출 알고리즘 개발|대한기계학회 CAE응용역학 춘계학술대회|May, 2023`};
+const confs=[];for(const k in confRaw)confRaw[k].split('\n').forEach(l=>{const[au,ti,ve,dt]=l.split('|');const[m,y]=dt.split(', ');confs.push({k,au,ti,ve,d:y+'.'+M[m],first:/^오환인/.test(au)})});
+const projs=`1|디지털 전환을 통한 친환경 차량 이음 및 결함 스마트 진단 시스템 개발|중소기업벤처부|2024.10 – 2027.12
+1|이차전지 양극재 소재 품질 연계 자율제어 시스템 및 공정 분석 장비 개발|산업통상자원부|2024.09 – 2027.12
+0|Edge Device에 Embedding 가능한 회전기기의 도메인 적응형 진단 기술 개발|아주대학교|2023.06 – 2026.02
+0|스마트랩용 PHM 알고리즘 개발|(주)HL만도|2025.08 – 2025.11
+0|인공지능 기반 산업설비 PHM 연구|아주대학교|2022.09 – 2025.08
+0|증기터빈 열응력 분석 시스템 구축|한국전력연구원|2024.05 – 2025.07
+0|KSPHM 2025 데이터챌린지를 위한 데이터 정제|한국기계연구원|2025.04 – 2025.07
+0|초음파 데이터 기반 리튬이온 배터리 충전상태 예측 모델 개발|한국기계연구원|2024.09 – 2024.12
+0|기계데이터 변환처리|한국기계연구원|2024.09 – 2024.12
+0|WGB 진동시험 데이터 전처리 기술 개발|한국생산기술연구원|2024.04 – 2024.10
+0|증기터빈 배관계통 실시간 진동 상태감시 기술 개발|케이엘이에스(주)|2023.08 – 2024.07
+0|삭도설비 구동설비 이상감지 기술 개발|(주)강원랜드|2024.03 – 2024.04
+0|데이터 기반 지능형 밸런싱 시스템 실증|산업통상자원부|2023.04 – 2024.03
+0|대용량 열화데이터 분석모델 구축|한국기계연구원|2023.07 – 2023.11`.split('\n').map(l=>{const[o,t,s,d]=l.split('|');return{o:o==='1',t,s,d}});
+const awards=`2026|제 3회 풍력발전량 예측 AI 경진대회, BARAM 2026 특별상
+2026|2026 PHM Society Data Challenge Runner-up
+2025|PHM Korea 2025 우수포스터상
+2025|한국신뢰성학회 2025년 춘계학술대회 우수발표 논문상
+2024|2024 PHM Society Data Challenge Second Runner-up
+2022|2022 세아창원특수강 산학협력프로젝트 표창상
+2022|2022년 데이터 청년 캠퍼스 우수상
+2022|2022 한국 대학생 S&OP 경진대회 우수상
+2021|2021 고령친화산업 해커톤 공모전 대상
+2021|2021년 ICT를 통한 착한 상상 프로젝트 최우수상
+2021|2021 수원도시재단 우수 메이커 경진대회 우수상
+2021|2021 테스트웍스 수어영상 데이터 아이디어 해커톤 대상
+2021|2021 제2회 대학생 나눔봉사 해커톤 프로그램 최우수상
+2019|2019 기술기반 창업 캡스톤 디자인 경진대회 우수상`.split('\n').map(l=>l.split('|'));
+
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const bold=au=>au.split(/(,\s*|\s+and\s+)/).map(p=>ME.test(p.trim())?'<b>'+esc(p)+'</b>':esc(p)).join('');
+const pad=n=>String(n).padStart(2,'0');
+const $=id=>document.getElementById(id);
+
+const LANG='en';
+const T=(en,ko)=>LANG==='ko'?ko:en;
+const KIND={All:['All','전체'],International:['International','국제'],Domestic:['Domestic','국내']};
+const K=k=>T(...KIND[k]);
+$('c-pub').textContent=pubs.length;$('c-conf').textContent=confs.length;$('c-proj').textContent=projs.length;$('c-aw').textContent=awards.length;
+$('pubct').textContent=pad(pubs.length);$('confct').textContent=pad(confs.length);$('projct').textContent=pad(projs.length);$('awct').textContent=pad(awards.length);
+
+function tabs(el,opts,cur,cb){el.innerHTML=opts.map(o=>`<button class="${o[0]===cur?'on':''}" data-v="${o[0]}">${K(o[0])}<span>${o[1]}</span></button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));cb(b.dataset.v)}}
+let pf='All',cf='All',open=false;const N=8;
+function drawPubs(){const L=pubs.filter(p=>pf==='All'||p.sub===pf);
+ $('publist').innerHTML=L.map(p=>`<div class="pub pp"><span class="d">${p.d}<em>${K(p.sub)}</em></span><div><div class="ti">${esc(p.ti)}</div><div class="au">${bold(p.au)}</div><div class="ve">${esc(p.ve)}</div>${p.m?`<div class="mx"><span>${p.m[0]}</span>${p.m[1]?`<span>IF ${p.m[1]}</span>`:''}${p.m[2]?`<span class="top">${p.m[2]}</span>`:''}</div>`:''}<button class="abt" aria-expanded="false">${T('Abstract','초록')} <i></i></button></div><a class="go" href="https://doi.org/${p.doi}" target="_blank" rel="noopener">DOI ↗</a><div class="abx"><div><figure><img loading="lazy" src="${p.fig}" alt="Framework of the paper"></figure><p>${esc(p.ab)}</p></div></div></div>`).join('')}
+$('publist').addEventListener('click',e=>{const b=e.target.closest('.abt');if(!b)return;const it=b.closest('.pp');document.querySelectorAll('#publist .pp.open').forEach(x=>{if(x!==it){x.classList.remove('open');x.querySelector('.abt').setAttribute('aria-expanded','false')}});const o=it.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+function drawConfs(){const L=confs.filter(c=>cf==='All'||c.k===cf);const S=open?L:L.slice(0,N);
+ $('conflist').innerHTML=S.map(c=>`<div class="pub"><span class="d">${c.d}<em>${K(c.k)}</em></span><div><div class="ti">${esc(c.ti)}</div><div class="au">${bold(c.au)}</div><div class="ve">${esc(c.ve)}</div></div><span></span></div>`).join('');
+ const m=$('confmore');m.style.display=L.length>N?'':'none';m.textContent=open?T('Show less ↑','접기 ↑'):T(`Show all ${L.length} ↓`,`${L.length}건 모두 보기 ↓`)}
+$('confmore').onclick=()=>{open=!open;drawConfs();if(!open)$('conferences').scrollIntoView()};
+const awItem=([y,t],i)=>`<div class="aw"><button aria-expanded="false"><span class="d">${y}</span><span class="t">${esc(t)}</span><span class="pl"></span></button><div class="ph"><div><img loading="lazy" src="images/awards/a${pad(i+1)}.webp" alt="${esc(t)}"></div></div></div>`;
+$('awlist').addEventListener('click',e=>{const b=e.target.closest('.aw>button');if(!b)return;const it=b.parentElement;document.querySelectorAll('#awlist .aw.open').forEach(x=>{if(x!==it){x.classList.remove('open');x.querySelector('button').setAttribute('aria-expanded','false')}});const o=it.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+
+function render(){
+ $('stats').innerHTML=[[pubs.length,T('Journal papers','학술지 논문')],[confs.length,T('Conference talks','학술대회 발표')],[projs.length,T('Research projects','연구 과제')],[awards.length,T('Honors and awards','수상')]].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
+ tabs($('pubtabs'),[['All',pubs.length],['International',pubs.filter(p=>p.sub==='International').length],['Domestic',pubs.filter(p=>p.sub==='Domestic').length]],pf,v=>{pf=v;drawPubs()});drawPubs();
+ tabs($('conftabs'),[['All',confs.length],['International',confs.filter(c=>c.k==='International').length],['Domestic',confs.filter(c=>c.k==='Domestic').length]],cf,v=>{cf=v;drawConfs()});drawConfs();
+ $('projlist').innerHTML=projs.map((p,i)=>`<div class="row"><span class="d">${p.d}</span><div><div class="t"><span class="tag ${p.o?'on':'off'}">${p.o?T('Ongoing','진행 중'):T('Completed','완료')}</span>${esc(p.t)}</div><div class="s">${esc(p.s)}</div></div></div>`).join('');
+ const grad=awards.map((a,i)=>[a,i]).filter(([a])=>+a[0]>=2024),under=awards.map((a,i)=>[a,i]).filter(([a])=>+a[0]<2024);
+ $('awlist').innerHTML=`<div class="awg">${T('Graduate','대학원')}<span>${grad.length}</span></div>`+grad.map(([a,i])=>awItem(a,i)).join('')+`<div class="awg">${T('Undergraduate','학부')}<span>${under.length}</span></div>`+under.map(([a,i])=>awItem(a,i)).join('');
+}
+render();
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.05});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const links=[...document.querySelectorAll('#toc a')];
+function spy(){let cur=links[0];for(const a of links){const s=document.querySelector(a.getAttribute('href'));if(s.getBoundingClientRect().top<innerHeight*.35)cur=a}links.forEach(a=>a.classList.toggle('on',a===cur))}
+addEventListener('scroll',spy,{passive:true});spy();
+</script>
+</body>
+</html>
