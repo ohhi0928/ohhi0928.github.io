@@ -54,7 +54,7 @@ section{padding:0 0 88px}
 .ri article{background:var(--card);padding:26px 26px 28px}
 .ri .n{font-size:16px;color:var(--ink2);font-weight:600}
 .ri h3{font-size:16.5px;font-weight:600;letter-spacing:-.02em;margin:14px 0 10px;line-height:1.35}
-.ri p{font-size:15px;color:var(--ink);line-height:1.75;text-align:justify;text-justify:inter-character}
+.ri p{font-size:15px;color:var(--ink);line-height:1.75}
 .ri p+p{margin-top:6px}
 
 .row{display:grid;grid-template-columns:148px minmax(0,1fr);gap:24px;padding:16px 10px;margin:0 -10px;transition:background .15s}
@@ -128,6 +128,136 @@ footer{padding-top:28px;border-top:1px solid var(--line);font-size:13.5px;color:
 .aw .ph>div{overflow:hidden}
 .aw .ph img{display:block;max-width:min(100%,520px);max-height:620px;margin:4px 0 22px 172px;border:1px solid var(--line);border-radius:8px;background:#fff;box-shadow:0 18px 40px -24px rgba(17,19,22,.35)}
 
+/* ===== design polish ===== */
+:root{--blue:#1f6fb2;--tint:#eef4fa}
+.id .name{font-size:28px}
+.id .name span:first-child{background:linear-gradient(transparent 68%,#dbe8f5 68%)}
+.status{border-color:#dbe3ec}
+.toc a.on{color:var(--accent);border-left:2px solid var(--accent);margin-left:-1.5px}
+.toc a:hover{color:var(--accent)}
+.contact a{color:var(--ink)}
+.intro{font-size:26px;font-weight:600;letter-spacing:-.03em}
+.intro::before{content:"About";display:block;font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin-bottom:14px}
+.intro em{font-style:normal;color:var(--accent);background:linear-gradient(transparent 70%,#dbe8f5 70%)}
+.stats b{color:var(--accent)}
+.sh{border-bottom:1px solid var(--line);position:relative}
+.sh::after{content:"";position:absolute;left:0;bottom:-1px;width:40px;height:2px;background:var(--accent)}
+.sh .ct{color:var(--blue);font-weight:600}
+.ri{gap:14px;background:none;border:0;border-radius:0;overflow:visible}
+.ri article{border:1px solid var(--line);border-radius:14px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.ri article:hover{transform:translateY(-3px);border-color:#d3dce6;box-shadow:0 22px 44px -30px rgba(5,34,62,.4)}
+.ri .n{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--tint);color:var(--accent);font-size:13px;font-weight:700}
+.ri article:hover .n{background:var(--accent);color:#fff}
+.tabs button.on{background:var(--accent);border-color:var(--accent)}
+.mx span.top{background:var(--accent)}
+.tag.on{background:var(--tint);color:var(--blue)}
+.pub .go:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.row:hover,.pub:hover,.aw>button:hover{background:#f2f5f9}
+
+/* ===== hire-ready sections ===== */
+.intro{font-size:30px;line-height:1.38;letter-spacing:-.035em;font-weight:700;max-width:820px;padding-bottom:14px}
+.intro em{font-style:normal;color:var(--accent);background:linear-gradient(transparent 70%,#dbe8f5 70%)}
+.intro-ko{font-size:16px;color:var(--ink2);line-height:1.75;max-width:720px;padding-bottom:32px}
+.hl{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:80px}
+@media (max-width:1240px){.hl{grid-template-columns:1fr 1fr}}
+.hl a,.hl div{display:block;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:18px 18px 16px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.hl a:hover{transform:translateY(-3px);border-color:#d3dce6;box-shadow:0 22px 44px -30px rgba(5,34,62,.4)}
+.hl b{display:block;font-size:clamp(22px,2.2vw,30px);white-space:nowrap;font-weight:700;letter-spacing:-.04em;color:var(--accent);line-height:1.1}
+.hl .k{display:block;margin-top:8px;font-size:14px;font-weight:600;color:var(--ink);line-height:1.4}
+.hl .v{display:block;margin-top:3px;font-size:13px;color:var(--mut);line-height:1.45}
+.counts{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;color:var(--ink2);padding:0 2px 88px}
+.counts span b{color:var(--ink);font-weight:700;margin-right:5px}
+.loop{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:22px 0 18px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#fff,#f6f9fc);overflow:hidden;position:relative}
+.loop div{padding:18px 18px 16px;position:relative}
+.loop div+div{border-left:1px solid var(--line)}
+.loop div:not(:last-child)::after{content:"";position:absolute;right:-7px;top:50%;width:12px;height:12px;border-top:1.5px solid var(--accent);border-right:1.5px solid var(--accent);transform:translateY(-50%) rotate(45deg);background:#fafcfe;z-index:1}
+.loop i{font-style:normal;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--blue)}
+.loop b{display:block;font-size:16px;margin-top:4px;letter-spacing:-.02em}
+.loop span{display:block;font-size:13px;color:var(--mut);margin-top:2px;line-height:1.45}
+.loopnote{font-size:13.5px;color:var(--mut);margin-bottom:22px}
+.ag{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.ag article{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:22px 22px 20px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.ag article:hover{transform:translateY(-3px);border-color:#d3dce6;box-shadow:0 22px 44px -30px rgba(5,34,62,.4)}
+.ag .top{display:flex;justify-content:space-between;align-items:center}
+.ag svg{width:34px;height:34px;padding:7px;border-radius:9px;background:var(--tint);stroke:var(--accent);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.st{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;letter-spacing:.01em}
+.st.now{background:#e6f4ec;color:#167a46}.st.fund{background:var(--tint);color:var(--blue)}.st.next{background:#fff3e4;color:#b26100}
+.ag h3{font-size:17px;font-weight:700;letter-spacing:-.02em;margin:16px 0 8px}
+.ag p{font-size:14.5px;color:var(--ink2);line-height:1.7}
+.ag .ev{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-size:13px;color:var(--mut);line-height:1.55}
+.ag .ev b{color:var(--ink2);font-weight:600}
+.rm{margin-top:34px;position:relative;padding-left:22px}
+.rm::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),#c9d6e3)}
+.rm>div{position:relative;padding:0 0 18px}
+.rm>div::before{content:"";position:absolute;left:-22px;top:6px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--accent)}
+.rm>div.fut::before{border-style:dashed;border-color:#b26100}
+.rm .y{font-size:13px;font-weight:700;color:var(--blue)}
+.rm>div.fut .y{color:#b26100}
+.rm .w{font-size:15px;font-weight:600;color:var(--ink);margin-top:1px}
+.rm .x{font-size:13.5px;color:var(--mut)}
+.fw{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.fw a{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s}
+.fw a:hover{transform:translateY(-3px);border-color:#d3dce6;box-shadow:0 22px 44px -30px rgba(5,34,62,.4)}
+.fw .im{height:210px;background:#f3f5f8;border-bottom:1px solid var(--line);overflow:hidden;display:flex;align-items:flex-start;justify-content:center}
+.fw .im img{width:100%;object-fit:cover;object-position:top}
+.fw .bd{padding:18px 20px 20px}
+.fw .ve{font-size:12.5px;font-weight:700;color:var(--blue);letter-spacing:.02em}
+.fw h3{font-size:15.5px;font-weight:700;line-height:1.4;letter-spacing:-.015em;margin:6px 0 12px}
+.fw dl{display:grid;grid-template-columns:62px 1fr;gap:5px 10px;font-size:13.5px;line-height:1.55}
+.fw dt{color:var(--mut);font-weight:600}
+.fw dd{color:var(--ink2)}
+@media (max-width:980px){
+  .intro{font-size:23px}
+  .hl,.loop,.ag,.fw{grid-template-columns:1fr 1fr}
+  .loop div:nth-child(3){border-left:0}
+  .loop div:nth-child(n+3){border-top:1px solid var(--line)}
+  .loop div:nth-child(2)::after{display:none}
+}
+@media (max-width:620px){.ag,.fw{grid-template-columns:1fr}.hl{grid-template-columns:1fr 1fr}.hl b{font-size:24px}.hl a{padding:14px}.sh{flex-wrap:wrap;gap:4px 12px}.sh .ct{font-size:12.5px}}
+
+/* ===== research interests v2 ===== */
+.ri{grid-template-columns:repeat(3,1fr)}
+.ri article{display:flex;flex-direction:column}
+.ri .kw{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.ri .kw span{font-size:12.5px;padding:3px 9px;border-radius:6px;background:#f1f3f6;color:var(--ink2)}
+.ri .evd{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:auto;padding-top:14px;border-top:1px dashed var(--line);font-size:12.5px;font-weight:600;color:var(--blue)}
+.ri .kw+.evd{margin-top:14px}
+.ri .evd span::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:2px}
+.ri article.focus{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;padding:28px 28px 26px}
+.ri .focus .lab{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.ri .focus h3{font-size:20px;margin:10px 0 12px}
+.ri .focus .fr{list-style:none;display:grid;gap:8px;align-content:center}
+.ri .focus .fr li{border:1px solid var(--line);background:#f7f9fb;border-radius:10px;padding:12px 15px}
+.ri .focus .fr b{display:block;font-size:14.5px;font-weight:600;color:var(--ink)}
+.ri .focus .fr span{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+@media (max-width:1100px){.ri{grid-template-columns:1fr 1fr}}
+@media (max-width:980px){.ri article.focus{grid-template-columns:1fr;gap:20px;padding:24px}}
+@media (max-width:620px){.ri{grid-template-columns:1fr}}
+
+/* ===== research interests v4 (single column) ===== */
+.rlist{margin-top:4px}
+.rr{padding:30px 0 32px;border-top:1px solid var(--line);max-width:780px}
+.rr:first-child{border-top:0;padding-top:20px}
+.rr .n{display:block;font-size:12.5px;font-weight:700;letter-spacing:.1em;color:var(--blue);text-transform:uppercase}
+.rr h3{font-size:20px;font-weight:700;letter-spacing:-.025em;line-height:1.35;margin:6px 0 12px}
+.rr p{font-size:15.5px;line-height:1.8;color:var(--ink2)}
+.rr p+p{margin-top:4px}
+.rr .kw{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.rr .kw span{font-size:12.5px;padding:3px 10px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--ink2)}
+.rr .sub{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:14px 32px;margin-top:20px}
+.rr .sub li{padding-left:14px;border-left:2px solid #d6e2ee}
+.rr .sub b{display:block;font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.45}
+.rr .sub span{display:block;font-size:13.5px;color:var(--mut);margin-top:2px;line-height:1.5}
+@media (max-width:620px){.rr .sub{grid-template-columns:1fr}.rr h3{font-size:18px}}
+
+/* ===== highlight cards v2 ===== */
+.hl a{position:relative;overflow:hidden;padding:18px 20px 18px 22px;background:#fff}
+.hl a::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--accent),var(--blue))}
+.hl .cat{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
+.hl .cat svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hl b{font-size:clamp(24px,2.4vw,32px)}
+.hl .k{margin-top:10px}
+
 @media (max-width:980px){
   .aw>button{grid-template-columns:1fr 20px;gap:4px}
   .aw .d{grid-column:1}
@@ -157,7 +287,7 @@ footer{padding-top:28px;border-top:1px solid var(--line);font-size:13.5px;color:
   <div class="id">
     <div class="name"><span>Hwan In Oh</span><span class="kname">오환인</span></div>
     <p class="role"><b>Ph.D. Student</b><br>Data Intelligent PHM Lab.<br>Department of Industrial Engineering<br>Ajou University</p>
-    <span class="status"><i></i><span>Rotating machinery · PHM · Agentic AI</span></span>
+    <span class="status"><i></i><span>Agentic AI for autonomous factories</span></span>
   </div>
   <nav>
     <ul class="toc" id="toc">
@@ -178,25 +308,26 @@ footer{padding-top:28px;border-top:1px solid var(--line);font-size:13.5px;color:
 </aside>
 
 <main>
-  <p class="intro rv">회전기계의 고장을 진단하고 수명을 예측하는 PHM을 연구합니다.<br>제로샷 고장 진단, 진동 파운데이션 모델, PHM 기반 Agentic AI를 다룹니다.</p>
+  <p class="intro rv">I build <em>AI agents that diagnose and maintain machines</em> on their own, for autonomous factories that run with few people on the floor.</p>
+  <p class="intro-ko rv">My research covers PHM for industrial systems: fault diagnosis and remaining useful life prediction, zero-shot diagnosis of unseen faults, foundation models for industrial signals, and agentic AI for PHM.</p>
 
-  <div class="stats rv" id="stats"></div>
+  <div class="hl rv">
+    <a href="#publications"><span class="cat"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>Journal</span><b>Top 3.3%</b><span class="k">MSSP</span><span class="v">First author · IF 10.2</span></a>
+    <a href="#publications"><span class="cat"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>Journal</span><b>Top 7.7%</b><span class="k">Applied Energy</span><span class="v">First author · IF 12.2</span></a>
+    <a href="#awards"><span class="cat"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 20h6"/></svg>Competition</span><b>2nd</b><span class="k">PHM Europe 2026</span><span class="v">Data Challenge</span></a>
+    <a href="#awards"><span class="cat"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 20h6"/></svg>Competition</span><b>3rd</b><span class="k">PHM Society 2024</span><span class="v">Data Challenge</span></a>
+  </div>
+  <div id="stats" hidden></div>
+
+
 
   <section id="research">
     <div class="sh"><h2>Research Interests</h2><span class="ct">04</span></div>
-    <div class="ri rv">
-      <article><span class="n">01</span><h3>AI-Based PHM for Rotating Machinery</h3>
-        <p>회전기계의 진동 신호로 고장을 진단하고 잔여수명(RUL)을 예측하는 연구를 함.</p>
-        <p>신호처리 기반의 물리적 해석과 데이터 기반 모델을 결합해, 운전 조건이 바뀌는 실제 산업 현장에서도 신뢰할 수 있는 PHM 기술을 목표로 함.</p></article>
-      <article><span class="n">02</span><h3>Foundation Model for Vibration Signals</h3>
-        <p>기존 진단 모델은 설비 사양이나 운전 조건이 바뀌면 재학습이 필요할 수 있음.</p>
-        <p>다양한 설비의 진동 데이터로 사전학습해, 새로운 설비와 운전 조건에 적은 데이터로 적용할 수 있는 진동 신호의 범용 표현을 연구함.</p></article>
-      <article><span class="n">03</span><h3>Zero-Shot Learning-Based Fault Diagnosis</h3>
-        <p>현장에서는 복합 고장처럼 학습 데이터에 없는 고장이 생기지만, 모든 고장 조합의 데이터를 미리 모으기는 어려움.</p>
-        <p>도메인 지식을 활용해 학습 데이터에 없는 고장 유형까지 진단하는 제로샷 학습과 일반화 제로샷 학습(GZSL) 문제를 연구함.</p></article>
-      <article><span class="n">04</span><h3>Agentic AI for Industrial PHM</h3>
-        <p>머신러닝·딥러닝 진단 모델은 미지 고장 유형 진단, 새로운 설비와 운전 조건에서의 진단, 판단 근거에 대한 설명 요구 같은 현장 문제를 동시에 다루기 어려움.</p>
-        <p>대규모 언어모델(LLM) 기반 에이전트가 도메인 지식과 분석 도구를 활용해 상황에 맞게 판단하고, 그 근거를 함께 제시하는 PHM 방법을 연구함.</p></article>
+    <div class="rlist rv">
+      <article class="rr focus"><span class="n">Current focus</span><h3>Agentic AI for Industrial PHM</h3><p>Conventional diagnostic models struggle to handle unseen faults and new equipment while also explaining how they reached a decision.</p><p>I study LLM-based agents that use domain knowledge and analysis tools to carry out the whole process from diagnosis to maintenance decisions, and that report the evidence behind each step.</p><ul class="sub"><li><b>Diagnosis &amp; maintenance agents</b><span>From the first symptom to the work order</span></li><li><b>Lightweight on-site agents</b><span>Compact models that run on edge devices</span></li><li><b>Prompt optimization for field workers</b><span>Plain requests rewritten into instructions agents follow well</span></li><li><b>Autonomous factories</b><span>Closed-loop operation with fewer people on the floor</span></li></ul></article>
+      <article class="rr"><span class="n">01</span><h3>AI-Based PHM for Industrial Systems</h3><p>I diagnose faults and predict remaining useful life (RUL) from sensor signals of industrial equipment and components, including rotating machinery, batteries and electronics.</p><p>By combining physics-based signal processing with data-driven models, I build PHM methods that stay reliable when operating conditions change in the field.</p><div class="kw"><span>Condition monitoring</span><span>Fault diagnosis</span><span>RUL prediction</span><span>Signal processing</span></div></article>
+      <article class="rr"><span class="n">02</span><h3>Zero-Shot Fault Diagnosis</h3><p>Compound faults and other faults missing from the training data do occur in the field, yet collecting data for every fault in advance is impractical.</p><p>Using domain knowledge, I develop zero-shot and generalized zero-shot learning (GZSL) methods that diagnose fault types the model has never been trained on.</p><div class="kw"><span>Unseen faults</span><span>Compound faults</span><span>GZSL</span><span>Domain knowledge</span></div></article>
+      <article class="rr"><span class="n">03</span><h3>Foundation Models for Industrial Signals</h3><p>When equipment specifications or operating conditions change, diagnostic models often have to be retrained.</p><p>I pretrain on vibration and other industrial signals to learn general-purpose representations that transfer to new equipment and conditions with little data.</p><div class="kw"><span>Pretraining</span><span>Cross-equipment transfer</span><span>Few-shot adaptation</span></div></article>
     </div>
   </section>
 
@@ -361,7 +492,7 @@ const awItem=([y,t],i)=>`<div class="aw"><button aria-expanded="false"><span cla
 $('awlist').addEventListener('click',e=>{const b=e.target.closest('.aw>button');if(!b)return;const it=b.parentElement;document.querySelectorAll('#awlist .aw.open').forEach(x=>{if(x!==it){x.classList.remove('open');x.querySelector('button').setAttribute('aria-expanded','false')}});const o=it.classList.toggle('open');b.setAttribute('aria-expanded',o)});
 
 function render(){
- $('stats').innerHTML=[[pubs.length,T('Journal papers','학술지 논문')],[confs.length,T('Conference talks','학술대회 발표')],[projs.length,T('Research projects','연구 과제')],[awards.length,T('Honors and awards','수상')]].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
+ $('stats').innerHTML=[[pubs.length,T('journal papers','학술지 논문')],[confs.length,T('conference talks','학술대회 발표')],[projs.length,T('research projects','연구 과제')],[1,T('patent','특허')],[awards.length,T('honors and awards','수상')]].map(([n,l])=>`<span><b>${n}</b>${l}</span>`).join('');
  tabs($('pubtabs'),[['All',pubs.length],['International',pubs.filter(p=>p.sub==='International').length],['Domestic',pubs.filter(p=>p.sub==='Domestic').length]],pf,v=>{pf=v;drawPubs()});drawPubs();
  tabs($('conftabs'),[['All',confs.length],['International',confs.filter(c=>c.k==='International').length],['Domestic',confs.filter(c=>c.k==='Domestic').length]],cf,v=>{cf=v;drawConfs()});drawConfs();
  $('projlist').innerHTML=projs.map((p,i)=>`<div class="row"><span class="d">${p.d}</span><div><div class="t"><span class="tag ${p.o?'on':'off'}">${p.o?T('Ongoing','진행 중'):T('Completed','완료')}</span>${esc(p.t)}</div><div class="s">${esc(p.s)}</div></div></div>`).join('');
